@@ -217,9 +217,9 @@ body{
 
     <div class="card">
 
-       <div class="presets" style="display:flex;flex-direction:column;gap:14px">
+       <div class="presets" style="display:flex;gap:14px">
 
-           <div>
+           <div style="flex:1;">
                <label
                    for="roundTime"
                    style="
@@ -252,7 +252,7 @@ body{
                >
            </div>
 
-           <div>
+           <div style="flex:1;">
                <label
                    for="restTime"
                    style="
@@ -316,8 +316,8 @@ body{
             <button onclick="adjust(1)">➕</button>
         </div>
 
-        <button class="reset-btn" onclick="resetTimer()">
-            🔄 Reiniciar timer
+        <button class="reset-btn" onclick="clearQueue()">
+            🗑️ Zerar fila
         </button>
         <br>
 
@@ -823,6 +823,17 @@ function renderQueue(){
             `;
         })
         .join("");
+}
+
+function clearQueue() {
+
+    queue = [];
+
+    renderQueue();
+
+    document.getElementById("footerText").textContent =
+        "🗑️ Fila zerada";
+
 }
 
 function loadRound(){
